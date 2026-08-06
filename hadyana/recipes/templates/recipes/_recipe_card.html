@@ -1,0 +1,24 @@
+<div class="card recipe-card">
+    <div class="recipe-card-media">
+        {% if recipe.image %}
+            <img src="{{ recipe.image.url }}" class="card-img-top" alt="{{ recipe.title }}">
+        {% else %}
+            <img src="https://placehold.co/400x220?text=Hadyana" class="card-img-top" alt="{{ recipe.title }}">
+        {% endif %}
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'toggle_favorite' slug=recipe.slug %}" class="favorite-heart-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button type="submit" class="favorite-heart {% if recipe.is_favorited %}is-active{% endif %}" aria-label="Save recipe">&#10084;</button>
+        </form>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        <span class="category-pill">{{ recipe.category.name }}</span>
+        <span class="badge badge-difficulty-{{ recipe.difficulty }}">{{ recipe.get_difficulty_display }}</span>
+        <h5 class="card-title mt-2">{{ recipe.title }}</h5>
+        <p class="card-text text-muted small">{{ recipe.description|truncatewords:15 }}</p>
+        <p class="recipe-meta mb-2">{{ recipe.total_time_minutes }} min{% if recipe.province %} &middot; {{ recipe.get_province_display }}{% endif %}</p>
+        <a href="{{ recipe.get_absolute_url }}" class="btn btn-hadyana-green btn-sm">View Recipe</a>
+    </div>
+</div>

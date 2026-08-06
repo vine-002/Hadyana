@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Moderation Queue{% endblock %}
+{% block content %}
+<h1 class="mb-4">Moderation Queue</h1>
+<p class="text-muted">Reports still waiting on the author, or already escalated past the deadline.</p>
+
+<div class="table-responsive">
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>Recipe</th>
+            <th>Author</th>
+            <th>Reason</th>
+            <th>Reported by</th>
+            <th>Status</th>
+            <th>Filed</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for report in reports %}
+        <tr>
+            <td><a href="{{ report.recipe.get_absolute_url }}">{{ report.recipe.title }}</a></td>
+            <td>{{ report.recipe.author.username }}</td>
+            <td>{{ report.get_reason_display }}{% if report.details %}<br><small class="text-muted">{{ report.details }}</small>{% endif %}</td>
+            <td>{{ report.reported_by.username }}</td>
+            <td>
+                {% if report.status == 'escalated' %}
+                    <span class="badge bg-danger">Escalated</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Waiting on author</span>
+                {% endif %}
+            </td>
+            <td>{{ report.created_at|timesince }} ago</td>
+            <td class="text-nowrap">
+                <a href="{% url 'recipe_update' slug=report.recipe.slug %}" class="btn btn-outline-secondary btn-sm">Edit recipe</a>
+                <form method="post" action="{% url 'resolve_report' pk=report.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-success btn-sm">Mark resolved</button>
+                </form>
+                <form method="post" action="{% url 'remove_reported_recipe' pk=report.pk %}" class="d-inline"
+                      onsubmit="return confirm('Unpublish this recipe?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-muted">No open reports. 🎉</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

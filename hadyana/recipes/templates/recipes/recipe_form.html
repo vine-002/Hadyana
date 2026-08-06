@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_edit %}Edit Recipe{% else %}Share a Recipe{% endif %}{% endblock %}
+{% block content %}
+<h1 class="mb-4">{% if is_edit %}Edit "{{ recipe.title }}"{% else %}Share a Zimbabwean Recipe{% endif %}</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="card mb-4">
+        <div class="card-header hadyana-navbar text-white">Recipe Details</div>
+        <div class="card-body">
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label fw-bold">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<small class="text-muted d-block">{{ field.help_text }}</small>{% endif %}
+                {% for error in field.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header hadyana-navbar text-white">Ingredients</div>
+        <div class="card-body">
+            {{ ingredient_formset.management_form }}
+            {% for error in ingredient_formset.non_form_errors %}<div class="alert alert-danger py-2">{{ error }}</div>{% endfor %}
+            <div id="ingredient-rows">
+            {% for ingredient_form in ingredient_formset %}
+            <div class="row mb-2 align-items-center ingredient-row">
+                <div class="col-4">{{ ingredient_form.quantity }}</div>
+                <div class="col-6">{{ ingredient_form.name }}</div>
+                <div class="col-2">
+                    {% if ingredient_form.instance.pk %}
+                    <div class="form-check">
+                        {{ ingredient_form.DELETE }}
+                        <label class="form-check-label small">Remove</label>
+                    </div>
+                    {% else %}
+                    <button type="button" class="btn btn-link btn-sm text-danger js-remove-ingredient p-0">Remove</button>
+                    {% endif %}
+                </div>
+                {{ ingredient_form.id }}
+                {% for error in ingredient_form.non_field_errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+            </div>
+            {% endfor %}
+            </div>
+
+            <div id="ingredient-empty-form" class="d-none">
+                <div class="row mb-2 align-items-center ingredient-row">
+                    <div class="col-4">{{ ingredient_formset.empty_form.quantity }}</div>
+                    <div class="col-6">{{ ingredient_formset.empty_form.name }}</div>
+                    <div class="col-2">
+                        <button type="button" class="btn btn-link btn-sm text-danger js-remove-ingredient p-0">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="add-ingredient-btn" class="btn btn-outline-secondary btn-sm mt-1">+ Add another ingredient</button>
+            <small class="text-muted d-block mt-1">Quantity (e.g. "2 cups") and ingredient name.</small>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header hadyana-navbar text-white">Method / Steps</div>
+        <div class="card-body">
+            {{ step_formset.management_form }}
+            {% for error in step_formset.non_form_errors %}<div class="alert alert-danger py-2">{{ error }}</div>{% endfor %}
+            <div id="step-rows">
+            {% for step_form in step_formset %}
+            <div class="row mb-2 align-items-start step-row">
+                <div class="col-1 pt-2 fw-bold step-number">{{ forloop.counter }}.</div>
+                <div class="col-8">{{ step_form.instruction }}</div>
+                <div class="col-3">
+                    {% if step_form.instance.pk %}
+                    <div class="form-check">
+                        {{ step_form.DELETE }}
+                        <label class="form-check-label small">Remove</label>
+                    </div>
+                    {% else %}
+                    <button type="button" class="btn btn-link btn-sm text-danger js-remove-step p-0">Remove</button>
+                    {% endif %}
+                </div>
+                {{ step_form.id }}
+                {% for error in step_form.non_field_errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}
+            </div>
+            {% endfor %}
+            </div>
+
+            <div id="step-empty-form" class="d-none">
+                <div class="row mb-2 align-items-start step-row">
+                    <div class="col-1 pt-2 fw-bold step-number"></div>
+                    <div class="col-8">{{ step_formset.empty_form.instruction }}</div>
+                    <div class="col-3">
+                        <button type="button" class="btn btn-link btn-sm text-danger js-remove-step p-0">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="add-step-btn" class="btn btn-outline-secondary btn-sm mt-1">+ Add another step</button>
+            <small class="text-muted d-block mt-1">Steps are numbered automatically in the order you enter them.</small>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-hadyana-green btn-lg">{% if is_edit %}Save Changes{% else %}Publish Recipe{% endif %}</button>
+</form>
+
+<script>
+(function () {
+    function setupDynamicFormset(options) {
+        const container = document.getElementById(options.containerId);
+        const addBtn = document.getElementById(options.addBtnId);
+        const emptyFormHTML = document.getElementById(options.emptyFormId).querySelector('.' + options.rowClass).outerHTML;
+        const totalFormsInput = document.getElementById('id_' + options.prefix + '-TOTAL_FORMS');
+
+        function renumber() {
+            if (!options.numberClass) return;
+            container.querySelectorAll('.' + options.rowClass).forEach((row, index) => {
+                const label = row.querySelector('.' + options.numberClass);
+                if (label) label.textContent = (index + 1) + '.';
+            });
+        }
+
+        function reindex() {
+            const rows = container.querySelectorAll('.' + options.rowClass);
+            rows.forEach((row, newIndex) => {
+                row.querySelectorAll('[name^="' + options.prefix + '-"]').forEach((el) => {
+                    el.name = el.name.replace(/-\d+-/, '-' + newIndex + '-');
+                });
+                row.querySelectorAll('[id^="id_' + options.prefix + '-"]').forEach((el) => {
+                    el.id = el.id.replace(/-\d+-/, '-' + newIndex + '-');
+                });
+            });
+            totalFormsInput.value = rows.length;
+            renumber();
+        }
+
+        addBtn.addEventListener('click', function () {
+            const formIndex = parseInt(totalFormsInput.value, 10);
+            const newRowHTML = emptyFormHTML.replace(/__prefix__/g, formIndex);
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = newRowHTML;
+            container.appendChild(wrapper.firstElementChild);
+            totalFormsInput.value = formIndex + 1;
+            renumber();
+        });
+
+        container.addEventListener('click', function (event) {
+            if (event.target.classList.contains(options.removeClass)) {
+                event.target.closest('.' + options.rowClass).remove();
+                reindex();
+            }
+        });
+
+        renumber();
+    }
+
+    setupDynamicFormset({
+        containerId: 'ingredient-rows',
+        addBtnId: 'add-ingredient-btn',
+        emptyFormId: 'ingredient-empty-form',
+        rowClass: 'ingredient-row',
+        removeClass: 'js-remove-ingredient',
+        prefix: '{{ ingredient_formset.prefix }}',
+    });
+
+    setupDynamicFormset({
+        containerId: 'step-rows',
+        addBtnId: 'add-step-btn',
+        emptyFormId: 'step-empty-form',
+        rowClass: 'step-row',
+        removeClass: 'js-remove-step',
+        numberClass: 'step-number',
+        prefix: '{{ step_formset.prefix }}',
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero-section text-center">
+    <h1 class="display-5">Discover Zimbabwe's Traditional Recipes</h1>
+    <p class="lead">Explore authentic dishes from every province, shared from kitchen to kitchen.</p>
+
+    <form method="get" action="{% url 'recipe_list' %}" class="hero-search">
+        <input type="text" name="q" placeholder="Search for sadza, dovi, mazondo...">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}" class="btn btn-hadyana-yellow btn-lg me-2">Sign In</a>
+        <a href="{% url 'signup' %}" class="btn btn-outline-light btn-lg">Sign Up</a>
+    {% else %}
+        <a href="{% url 'recipe_list' %}" class="btn btn-hadyana-yellow btn-lg me-2">Browse Recipes</a>
+        <a href="{% url 'recipe_create' %}" class="btn btn-outline-light btn-lg">Share a Recipe</a>
+    {% endif %}
+</div>
+
+{% if user.is_authenticated %}
+
+{% if recipe_of_week %}
+<div class="recipe-of-week">
+    <div class="row-media" {% if recipe_of_week.image %}style="background-image:url('{{ recipe_of_week.image.url }}');"{% endif %}></div>
+    <div class="row-body">
+        <span class="recipe-of-week-tag">&#9733; Recipe of the Week</span>
+        <h2 class="mb-2">{{ recipe_of_week.title }}</h2>
+        <p class="text-muted">{{ recipe_of_week.description|truncatewords:25 }}</p>
+        <p class="recipe-meta mb-3">{{ recipe_of_week.total_time_minutes }} min &middot; 
+            {{ recipe_of_week.get_difficulty_display }}{% if recipe_of_week.province %} &middot; 
+            {{ recipe_of_week.get_province_display }}{% endif %} &middot; 
+            Saved by {{ recipe_of_week.favorite_count }} member{{ recipe_of_week.favorite_count|pluralize }}</p>
+        <a href="{{ recipe_of_week.get_absolute_url }}" class="btn btn-hadyana-green">Read Recipe &rarr;</a>
+    </div>
+</div>
+{% endif %}
+
+<h2 class="mb-3">Browse by Category</h2>
+<div class="row category-nav mb-5">
+    {% for category in categories %}
+    <div class="col-6 col-md-4 col-lg-3 mb-3">
+        <a href="{% url 'recipe_list_by_category' slug=category.slug %}">
+            <div class="p-3 text-center rounded" style="border:2px solid var(--hadyana-green);">
+                <strong>{{ category.name }}</strong>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <p class="text-muted">No categories yet. Add some from the Django admin.</p>
+    {% endfor %}
+</div>
+
+
+{% endif %}
+{% endblock %}

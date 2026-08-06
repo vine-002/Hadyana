@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<h1 class="mb-4">Notifications</h1>
+<div class="list-group">
+    {% for note in notifications %}
+    <div class="list-group-item {% if not note.is_read %}list-group-item-warning{% endif %}">
+        <div class="d-flex justify-content-between">
+            <span>{{ note.message }}</span>
+            <small class="text-muted ms-3">{{ note.created_at|timesince }} ago</small>
+        </div>
+        {% if note.recipe %}
+        <a href="{{ note.recipe.get_absolute_url }}" class="small">View recipe &rarr;</a>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p class="text-muted">No notifications yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

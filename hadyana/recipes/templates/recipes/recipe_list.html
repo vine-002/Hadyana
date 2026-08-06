@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if category %}{{ category.name }}{% else %}All Recipes{% endif %}{% endblock %}
+{% block content %}
+<h1 class="mb-4">
+    {% if category %}{{ category.name }}{% else %}All Recipes{% endif %}
+</h1>
+
+{# Live search/filter widget - see recipes/static/recipes/js/recipe-search.js #}
+<div id="recipe-app">
+    <p class="text-muted">Loading recipes&hellip;</p>
+</div>
+
+{{ recipe_app_config|json_script:"recipe-app-config" }}
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="{% static 'recipes/js/recipe-search.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,367 @@
+:root {
+    /* Softened flag palette: deep forest green + clay orange + gold,
+       on a warm cream page with white cards. */
+    --hadyana-green: #3B6E3F;   /* softened forest green - primary */
+    --hadyana-orange: #C96A3A;  /* clay orange - accent / CTAs */
+    --hadyana-gold: #D4AF37;    /* gold highlight */
+    --hadyana-red: #A6402A;     /* deeper clay red, used sparingly (e.g. hard difficulty) */
+    --hadyana-black: #262620;   /* warm charcoal for text/nav, not pure black */
+    --hadyana-cream: #FDF8F2;   /* page background */
+    --hadyana-card: #FFFFFF;    /* card surface */
+    --hadyana-line: #EDE3D3;    /* hairline borders on cream */
+}
+
+html, body { height: 100%; margin: 0; }
+
+body {
+    background-color: var(--hadyana-cream);
+    color: var(--hadyana-black);
+    font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+main.container { flex: 1 0 auto; width: 100%; }
+
+.page-fade-in { animation: hadyanaFadeIn 0.45s ease; }
+@keyframes hadyanaFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3, h4, .display-5 {
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 600;
+    color: var(--hadyana-black);
+}
+
+.lead {
+    font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 400;
+    color: #4a463c;
+}
+
+/* Single quiet accent rule instead of a literal flag bar */
+.flag-stripe { height: 3px; background: var(--hadyana-orange); }
+.flag-stripe-thin { height: 3px; }
+
+.hadyana-navbar { background-color: var(--hadyana-black); }
+
+.hadyana-navbar .brand-word {
+    font-family: 'Poppins', sans-serif;
+    color: var(--hadyana-gold);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.nav-pills-custom { gap: 0.25rem; }
+.nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    color: #efe6d6;
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nav-pill:hover, .nav-pill:focus {
+    background-color: rgba(253, 248, 242, 0.12);
+    color: var(--hadyana-gold);
+}
+
+.hadyana-navbar .dropdown-menu {
+    background-color: var(--hadyana-black);
+    border: 1px solid rgba(253, 248, 242, 0.15);
+    min-width: 180px;
+}
+.hadyana-navbar .dropdown-item {
+    color: #efe6d6;
+    font-size: 0.92rem;
+}
+.hadyana-navbar .dropdown-item:hover, .hadyana-navbar .dropdown-item:focus {
+    background-color: rgba(253, 248, 242, 0.08);
+    color: var(--hadyana-gold);
+}
+.hadyana-navbar .dropdown-divider { border-color: rgba(253, 248, 242, 0.15); }
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: #fff;
+    border-radius: 999px;
+    padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.nav-search-icon { font-size: 0.85rem; opacity: 0.55; }
+.nav-search input {
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    width: 190px;
+    background: transparent;
+}
+.nav-search button {
+    border: none;
+    background-color: var(--hadyana-orange);
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.82rem;
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    transition: background-color 0.15s ease;
+}
+.nav-search button:hover { background-color: #ab5527; }
+
+
+.btn-hadyana-yellow {
+    background-color: var(--hadyana-gold);
+    border-color: var(--hadyana-gold);
+    color: var(--hadyana-black);
+    font-weight: 500;
+    border-radius: 8px;
+}
+.btn-hadyana-yellow:hover { background-color: #bd9a2e; border-color: #bd9a2e; color: var(--hadyana-black); }
+
+.btn-hadyana-green {
+    background-color: var(--hadyana-orange);
+    border-color: var(--hadyana-orange);
+    color: #fff;
+    font-weight: 500;
+    border-radius: 8px;
+}
+.btn-hadyana-green:hover { background-color: #ab5527; border-color: #ab5527; color: #fff; }
+
+.btn-outline-secondary, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-light {
+    border-radius: 8px;
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+    position: relative;
+    color: #fff;
+    border-radius: 14px;
+    padding: 4.5rem 2rem 3.5rem;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    text-align: center;
+    /* Swap in a real photo of the food when you have one, e.g.:
+       background-image: url("{% static 'recipes/img/hero-food.jpg' %}");
+       background-size: cover; background-position: center;
+       -- the gradient below still works underneath as a fallback tint. */
+    background: radial-gradient(circle at 30% 20%, #3a7a3c 0%, #1B5E20 45%, #26311f 100%);
+}
+.hero-section::before {
+    /* dark overlay so text stays readable over any background photo */
+    content: "";
+    position: absolute; inset: 0;
+    background: rgba(20, 20, 15, 0.35);
+}
+.hero-section::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: var(--hadyana-gold);
+}
+.hero-section > * { position: relative; z-index: 1; }
+
+.hero-section h1 {
+    color: #fff;
+    font-weight: 600;
+    font-size: 2.6rem;
+}
+.hero-section .lead {
+    color: #f2e9d8;
+    font-size: 1.15rem;
+    margin-bottom: 1.75rem;
+}
+
+.hero-search {
+    max-width: 480px;
+    margin: 0 auto 1.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+.hero-search input[type="text"] {
+    flex: 1;
+    border-radius: 999px;
+    border: none;
+    padding: 0.65rem 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+}
+.hero-search button {
+    border-radius: 999px;
+    border: none;
+    padding: 0.65rem 1.4rem;
+    background-color: var(--hadyana-orange);
+    color: #fff;
+    font-weight: 500;
+}
+.hero-search button:hover { background-color: #ab5527; }
+
+/* ---------- Recipe of the Week ---------- */
+.recipe-of-week {
+    background-color: var(--hadyana-card);
+    border: 1px solid var(--hadyana-line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+.recipe-of-week .row-media {
+    flex: 1 1 320px;
+    min-height: 240px;
+    background-color: var(--hadyana-line);
+    background-size: cover;
+    background-position: center;
+}
+.recipe-of-week .row-body {
+    flex: 1 1 320px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.recipe-of-week-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--hadyana-gold);
+    background-color: var(--hadyana-black);
+    border-radius: 999px;
+    padding: 0.25rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 0.75rem;
+}
+
+/* ---------- Recipe cards ---------- */
+.recipe-card {
+    background-color: var(--hadyana-card);
+    border: 1px solid var(--hadyana-line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(38, 38, 32, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    height: 100%;
+}
+.recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(38, 38, 32, 0.14);
+}
+.recipe-card-media { position: relative; overflow: hidden; }
+.recipe-card-media .card-img-top {
+    height: 180px;
+    object-fit: cover;
+    background-color: var(--hadyana-line);
+    transition: transform 0.3s ease;
+    display: block;
+    width: 100%;
+}
+.recipe-card:hover .recipe-card-media .card-img-top { transform: scale(1.08); }
+
+.favorite-heart-form { position: absolute; top: 10px; right: 10px; margin: 0; }
+.favorite-heart {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #b6b0a3;
+    font-size: 1.05rem;
+    line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+.favorite-heart:hover { transform: scale(1.1); }
+.favorite-heart.is-active { color: var(--hadyana-orange); }
+
+.recipe-card .card-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.05rem; }
+
+.category-pill {
+    display: inline-block;
+    background-color: var(--hadyana-green);
+    color: #eaf5e8;
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.category-nav a { text-decoration: none; }
+.category-nav .p-3 {
+    background-color: var(--hadyana-card) !important;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.category-nav a:hover .p-3 { background-color: var(--hadyana-green) !important; color: #fff; }
+
+.hadyana-footer { background-color: var(--hadyana-black); color: #cfc8b8; border-top: none; }
+.hadyana-footer .footer-brand { color: var(--hadyana-gold); font-family: 'Poppins', sans-serif; font-size: 1.1rem; }
+.hadyana-footer .footer-heading {
+    color: #efe6d6;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+}
+.hadyana-footer ul li { margin-bottom: 0.4rem; }
+.hadyana-footer a { color: #cfc8b8; text-decoration: none; }
+.hadyana-footer a:hover { color: var(--hadyana-gold); }
+.hadyana-footer .footer-divider { border-color: rgba(253, 248, 242, 0.12); margin: 1.5rem 0 1rem; }
+.hadyana-footer small { color: #9c9686 !important; }
+
+.ingredient-item, .step-item { padding: 0.55rem 0; border-bottom: 1px dashed var(--hadyana-line); }
+.step-item strong { color: var(--hadyana-orange); font-weight: 600; font-size: 0.85rem; }
+
+.badge-difficulty-easy { background-color: var(--hadyana-green); color: #eef5e9; }
+.badge-difficulty-medium { background-color: var(--hadyana-gold); color: var(--hadyana-black); }
+.badge-difficulty-hard { background-color: var(--hadyana-red); color: #fbe9e2; }
+
+.recipe-meta { font-size: 0.85rem; color: #7a7362; letter-spacing: 0.01em; }
+
+.card { border: 1px solid var(--hadyana-line); border-radius: 12px; }
+.card-header.hadyana-navbar { font-family: 'Poppins', sans-serif; border-radius: 12px 12px 0 0 !important; }
+
+form input[type="text"],
+form input[type="password"],
+form input[type="email"],
+form input[type="search"],
+form input[type="number"],
+form select,
+form textarea {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--hadyana-line);
+    border-radius: 8px;
+    background-color: var(--hadyana-card);
+    color: var(--hadyana-black);
+}
+form input:focus, form select:focus, form textarea:focus {
+    outline: none;
+    border-color: var(--hadyana-orange);
+    box-shadow: 0 0 0 3px rgba(201, 106, 58, 0.15);
+}
+form .form-check-input:checked {
+    background-color: var(--hadyana-green);
+    border-color: var(--hadyana-green);
+}
+
+.list-group-item.active { background-color: var(--hadyana-green); border-color: var(--hadyana-green); }
+.list-group-item-warning { background-color: #fbeed7; }
+
+.page-link { color: var(--hadyana-orange); }
+.page-item.active .page-link { background-color: var(--hadyana-orange); border-color: var(--hadyana-orange); }
+
+a { color: var(--hadyana-orange); }
+a:hover { color: var(--hadyana-green); }

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+{% if open_reports %}
+<div class="alert alert-warning">
+    <strong>⚠️ {{ open_reports.count }} member{{ open_reports.count|pluralize }} flagged this recipe:</strong>
+    <ul class="mb-1">
+        {% for report in open_reports %}
+        <li>
+            {{ report.get_reason_display }}{% if report.details %} — {{ report.details }}{% endif %}
+            {% if report.status == 'escalated' %}<span class="badge bg-danger ms-1">Escalated to staff</span>{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'recipe_update' slug=recipe.slug %}" class="btn btn-hadyana-yellow btn-sm mt-1">Fix it now</a>
+</div>
+{% endif %}
+<div class="row">
+    <div class="col-lg-7">
+        {% if recipe.image %}
+            <img src="{{ recipe.image.url }}" class="img-fluid rounded mb-3" alt="{{ recipe.title }}">
+        {% endif %}
+    </div>
+    <div class="col-lg-5">
+        <span class="category-pill">{{ recipe.category.name }}</span>
+        <span class="badge badge-difficulty-{{ recipe.difficulty }}">{{ recipe.get_difficulty_display }}</span>
+        {% if recipe.province %}<span class="badge bg-secondary">{{ recipe.get_province_display }}</span>{% endif %}
+        {% if recipe.is_vegetarian %}<span class="badge bg-success">Vegetarian</span>{% endif %}
+        <h1>{{ recipe.title }}</h1>
+        {% if recipe.origin_note %}<p class="text-muted fst-italic">{{ recipe.origin_note }}</p>{% endif %}
+        <p>{{ recipe.description }}</p>
+
+        <ul class="list-unstyled recipe-meta">
+            <li>Prep {{ recipe.prep_time_minutes }} min &middot; Cook {{ recipe.cook_time_minutes }} min</li>
+            <li>Serves {{ recipe.servings }}</li>
+            <li>Shared by {{ recipe.author.username }}</li>
+        </ul>
+
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'toggle_favorite' slug=recipe.slug %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-hadyana-yellow btn-sm">
+                {% if is_favorited %}★ Saved{% else %}☆ Save Recipe{% endif %}
+            </button>
+        </form>
+        {% endif %}
+
+        {% if user == recipe.author or user.is_staff %}
+        <a href="{% url 'recipe_update' slug=recipe.slug %}" class="btn btn-outline-secondary btn-sm">Edit</a>
+        <a href="{% url 'recipe_delete' slug=recipe.slug %}" class="btn btn-outline-danger btn-sm">Delete</a>
+        {% endif %}
+        {% if can_report %}
+        <a href="{% url 'report_recipe' slug=recipe.slug %}" class="btn btn-outline-warning btn-sm">🚩 Report an issue</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-5">
+        <h3>Ingredients</h3>
+        <ul class="list-unstyled">
+            {% for ingredient in recipe.ingredients.all %}
+            <li class="ingredient-item">{{ ingredient.quantity }} {{ ingredient.name }}</li>
+            {% empty %}
+            <li class="text-muted">No ingredients listed.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="col-md-7">
+        <h3>Method</h3>
+        <ol class="list-unstyled">
+            {% for step in recipe.steps.all %}
+            <li class="step-item"><strong>Step {{ forloop.counter }}:</strong> {{ step.instruction }}</li>
+            {% empty %}
+            <li class="text-muted">No steps listed.</li>
+            {% endfor %}
+        </ol>
+    </div>
+</div>
+
+<a href="{% url 'recipe_list' %}" class="btn btn-link mt-3">&larr; Back to all recipes</a>
+{% endblock %}

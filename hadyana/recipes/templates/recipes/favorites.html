@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}My Favorites{% endblock %}
+{% block content %}
+<h1 class="mb-4">My Favorite Recipes</h1>
+<div class="row">
+    {% for favorite in favorites %}
+    <div class="col-sm-6 col-lg-4 mb-4">
+        {% include 'recipes/_recipe_card.html' with recipe=favorite.recipe %}
+    </div>
+    {% empty %}
+    <p class="text-muted">You haven't saved any favorites yet. Browse recipes and tap the heart to add some!</p>
+    {% endfor %}
+</div>
+{% endblock %}

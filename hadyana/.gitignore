@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+media/recipe_images/*
+!media/recipe_images/.gitkeep
+.env
+venv/
+env/
+*.egg-info/

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1>About Hadyana</h1>
+        <p class="lead">
+            Hadyana is a community for sharing and preserving traditional
+            Zimbabwean recipes &mdash; from sadza and muriwo to muriwo une dovi and
+            mazondo &mdash; passed down and shared from kitchen to kitchen.
+        </p>
+        <p>
+            Create a free account to browse traditional recipe collection,
+            save your favorites and share your own family recipes.
+        </p>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'signup' %}" class="btn btn-hadyana-yellow btn-lg me-2">Sign Up</a>
+        <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-lg">Sign In</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

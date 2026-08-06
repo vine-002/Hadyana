@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Report "{{ recipe.title }}"{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1>🚩 Report an issue</h1>
+        <p class="text-muted">
+            Flagging <strong>{{ recipe.title }}</strong> notifies
+            {{ recipe.author.username }} so they can fix it. If it isn't
+            fixed in a few days, our staff will step in to edit or remove it.
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">What's wrong?</label>
+                {{ form.reason }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Details (optional)</label>
+                {{ form.details }}
+                <div class="form-text">Point out exactly where the mistake is.</div>
+            </div>
+            <button type="submit" class="btn btn-hadyana-yellow">Submit report</button>
+            <a href="{% url 'recipe_detail' slug=recipe.slug %}" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}My Recipes{% endblock %}
+{% block content %}
+<h1 class="mb-4">My Recipes</h1>
+<a href="{% url 'recipe_create' %}" class="btn btn-hadyana-green mb-3">+ Share a New Recipe</a>
+<div class="row">
+    {% for recipe in recipes %}
+    <div class="col-sm-6 col-lg-4 mb-4">
+        {% include 'recipes/_recipe_card.html' %}
+        <a href="{% url 'recipe_update' slug=recipe.slug %}" class="btn btn-outline-secondary btn-sm mt-2">Edit</a>
+    </div>
+    {% empty %}
+    <p class="text-muted">You haven't shared any recipes yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
